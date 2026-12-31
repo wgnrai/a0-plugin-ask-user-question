@@ -22,7 +22,8 @@ class AskUserQuestion(Tool):
         cleanup_old_sessions()
 
         questions_raw = self.args.get('questions', [])
-        timeout = int(self.args.get('timeout', 300))
+        # Intended default: 86400s (24 hours). Docs must match this value — see prompts/agent.system.tool.ask_user_question.md and README.md. Any explicit 'timeout' arg overrides the 24-hour window.
+        timeout = int(self.args.get('timeout', 86400))
 
         if timeout <= 0:
             return Response(
@@ -104,6 +105,7 @@ class AskUserQuestion(Tool):
                     )
 
         context_id = self.agent.context.id if self.agent.context else ''
+        agent_name = getattr(self.agent, 'agent_name', '') or 'Agent'
 
         if not context_id:
             return Response(
@@ -119,12 +121,14 @@ class AskUserQuestion(Tool):
             summary += f' (and {question_count - 1} more)'
 
         AgentContext.get_notification_manager().add_notification(
-            message=f'The agent is asking: {summary}',
+            message=f'ask_user_question [{agent_name} @ {context_id}]: {summary}',
             title='Question for You',
             detail='Click to answer in the chat panel.',
             type=NotificationType.INFO,
             priority=NotificationPriority.HIGH,
             display_time=30,
+            id=f'ask_user_question_{context_id}',
+            group=f'ask_user_question_{context_id}',
         )
 
         await self.set_progress('Waiting for user response...')

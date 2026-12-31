@@ -178,6 +178,27 @@ _startPolling() {
     }
   },
 
+  get hasProgress() {
+    // True once the user has interacted with the form at all — any selection,
+    // typed text, or tab navigation counts as in-progress work.
+    if (this.activeTab > 0) return true;
+    for (let i = 0; i < this.questions.length; i++) {
+      if ((this.answers[i] || []).length > 0) return true;
+      if ((this.otherTexts[i] || '').trim()) return true;
+      if ((this.notes[i] || '').trim()) return true;
+    }
+    return false;
+  },
+
+  requestClose(fromEscape = true) {
+    // Outside click and Escape must never silently discard in-progress answers.
+    if (this.hasProgress) {
+      if (!fromEscape) return; // outside click: do nothing while work exists
+      if (!confirm('You have unanswered work in this form. Discard your answers?')) return;
+    }
+    this.cancel();
+  },
+
   async cancel() {
     this.submitting = true;
     try {

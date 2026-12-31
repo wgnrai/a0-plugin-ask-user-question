@@ -721,8 +721,8 @@ wrapper.id = 'ask-user-question-modal-root';
 
 wrapper.innerHTML = `
 <template x-if="$store.askUserQuestion">
-  <div x-data x-show="$store.askUserQuestion.showModal" style="display: none;" @keydown.escape.window="$store.askUserQuestion.cancel()">
-    <div class="ask-overlay" @click.self="$store.askUserQuestion.cancel()">
+  <div x-data x-show="$store.askUserQuestion.showModal" style="display: none;" @keydown.escape.window="$store.askUserQuestion.requestClose(true)">
+    <div class="ask-overlay" @click.self="$store.askUserQuestion.requestClose(false)">
       <div class="ask-modal" @click.stop>
 
         <!-- Header -->

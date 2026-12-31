@@ -1,3 +1,4 @@
 .toggle-*
 __pycache__/
 *.pyc
+.file_guard_backups/

@@ -22,7 +22,7 @@ Instead of guessing what the user wants, the agent presents clear options and le
 - **Optional Notes** — Each question has a notes field for additional context
 - **Review & Submit** — Final review tab shows all answers before submission
 - **Non-Blocking** — The tool waits for user input without breaking the agent loop
-- **Timeout Handling** — Configurable timeout (default 300s) with graceful fallback
+- **Timeout Handling** — Configurable timeout (default 86400s = 24h; an explicit value overrides the 24-hour window) with graceful fallback
 - **Notification Integration** — Pushes a notification when questions are pending
 - **Responsive Design** — Works on desktop and mobile viewports
 
@@ -151,7 +151,7 @@ Q2: What is the priority for this project?
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
 | `questions` | array | ✅ | — | 1–4 structured question objects |
-| `timeout` | integer | ❌ | 300 | Seconds to wait for user response |
+| `timeout` | integer | ❌ | 86400 | Seconds to wait for user response (24h default; explicit value overrides the 24-hour window) |
 
 ### Question Object
 

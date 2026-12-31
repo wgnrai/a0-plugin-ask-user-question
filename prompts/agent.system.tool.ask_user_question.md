@@ -20,7 +20,7 @@ Use this tool to ask the user structured clarifying questions when their request
     - **description** (string): Brief explanation of this option
     - **preview** (string, optional): Markdown content shown in a preview pane when selected
   - **multiSelect** (boolean, optional): Allow selecting multiple options (default: false)
-- **timeout** (integer, optional): Seconds to wait for response (default: 300)
+- **timeout** (integer, optional): Seconds to wait for response (default: 86400 = 24 hours). Passing an explicit value overrides the 24-hour window — omit it unless you deliberately want a shorter window.
 
 ## Example
 
